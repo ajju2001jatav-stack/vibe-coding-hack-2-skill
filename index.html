@@ -76,9 +76,10 @@
 
   <main class="container app-layout">
     <!-- Collapsible Filters Sidebar (Flipkart Style) -->
-    <aside class="fk-filters-sidebar">
+    <aside class="fk-filters-sidebar" id="fk-filters-sidebar">
       <div class="filter-header">
         <h3>Filters</h3>
+        <button type="button" id="close-filters-btn" class="close-filters-btn" aria-label="Close filters">&times;</button>
         <button type="button" id="clear-all-filters" class="clear-btn">CLEAR ALL</button>
       </div>
       
@@ -255,6 +256,14 @@
 
     <!-- Main Results Column -->
     <div class="fk-main-display">
+      <!-- Mobile Filter Bar (Visible on mobile/tablet) -->
+      <div class="mobile-filter-bar" id="mobile-filter-bar">
+        <button type="button" id="mobile-filter-trigger" class="mobile-filter-trigger">
+          <span class="material-symbols-outlined">filter_alt</span>
+          <span>FILTER RECIPES</span>
+        </button>
+      </div>
+
       <!-- Tabs bar -->
       <div class="tabs-bar hidden" id="tabs-bar">
         <button class="tab-btn active" data-target="meal-plan-tab">

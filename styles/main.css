@@ -885,3 +885,199 @@ body {
   width: 44px;
   height: 44px;
 }
+
+/* Close filters button hidden on desktop */
+.close-filters-btn {
+  display: none;
+}
+
+/* Mobile Filter Bar hidden on desktop */
+.mobile-filter-bar {
+  display: none;
+}
+
+/* ================= RESPONSIVENESS AND USER-FRIENDLY SCALINGS ================= */
+
+/* Tablet View (Overlay drawer filters) */
+@media (max-width: 992px) {
+  .app-layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* Filters Sidebar becomes a slide-out drawer overlay */
+  .fk-filters-sidebar {
+    position: fixed;
+    top: 0;
+    left: -320px;
+    width: 300px;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 200;
+    background: var(--bg-sidebar);
+    box-shadow: 4px 0 20px rgba(0, 0, 0, 0.4);
+    transition: left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 0;
+    border: none;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .fk-filters-sidebar.show {
+    left: 0;
+  }
+
+  .close-filters-btn {
+    display: block;
+    background: none;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: var(--text-primary);
+    line-height: 1;
+  }
+
+  .mobile-filter-bar {
+    display: block;
+    margin-bottom: 0.75rem;
+  }
+
+  .mobile-filter-trigger {
+    width: 100%;
+    background: var(--fk-blue);
+    border: none;
+    color: #ffffff;
+    padding: 0.75rem;
+    border-radius: 2px;
+    font-family: var(--font-title);
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    transition: background-color 0.2s;
+  }
+
+  .mobile-filter-trigger:hover {
+    background: var(--fk-blue-dark);
+  }
+}
+
+/* Mobile Phone View (2-Column Grid listings & Stacked Header) */
+@media (max-width: 576px) {
+  .container {
+    padding: 0 0.75rem;
+  }
+
+  /* Header row elements wrap */
+  .fk-header-inner {
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    justify-content: space-between;
+  }
+
+  .fk-brand {
+    order: 1;
+  }
+
+  .fk-header-actions {
+    order: 2;
+    gap: 0.75rem;
+  }
+
+  /* Full-width Search Bar below logo */
+  .fk-search-bar {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+  }
+
+  /* Categories Bar slider styling */
+  .categories-inner {
+    justify-content: flex-start;
+    gap: 0.5rem;
+    padding: 0 0.25rem;
+  }
+
+  .cat-item {
+    padding: 0.3rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  /* 2-column product layout matching Flipkart mobile catalog! */
+  .products-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+  }
+
+  .product-image-box {
+    height: 120px;
+  }
+
+  .product-details {
+    padding: 0.6rem;
+  }
+
+  .product-name {
+    font-size: 0.85rem;
+    height: 34px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+
+  .product-ratings {
+    margin-bottom: 0.4rem;
+    gap: 0.25rem;
+  }
+
+  .rating-badge {
+    font-size: 0.7rem;
+    padding: 0.1rem 0.3rem;
+  }
+
+  .rating-count {
+    font-size: 0.7rem;
+  }
+
+  .product-prices {
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .price-current {
+    font-size: 1.05rem;
+  }
+
+  .price-original {
+    font-size: 0.75rem;
+  }
+
+  .price-discount {
+    font-size: 0.7rem;
+  }
+
+  /* Stack actions vertically to prevent overflow */
+  .product-actions {
+    grid-template-columns: 1fr;
+    gap: 0.3rem;
+  }
+
+  .btn-card-cart, .btn-card-buy {
+    padding: 0.45rem;
+    font-size: 0.7rem;
+    border-radius: 2px;
+  }
+
+  /* Modal responsiveness */
+  .fk-recipe-modal {
+    padding: 0.75rem;
+    width: calc(100% - 1.5rem);
+  }
+}
+

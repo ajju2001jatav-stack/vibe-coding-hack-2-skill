@@ -90,6 +90,11 @@ class CookingApp {
     this.modal = document.getElementById('recipe-modal');
     this.closeModalBtn = document.getElementById('close-modal-btn');
     
+    // Sidebar drawer controls
+    this.sidebar = document.getElementById('fk-filters-sidebar');
+    this.mobileFilterTrigger = document.getElementById('mobile-filter-trigger');
+    this.closeFiltersBtn = document.getElementById('close-filters-btn');
+    
     this.themeManager = new ThemeManager();
     this.tabManager = new TabManager();
     
@@ -103,6 +108,15 @@ class CookingApp {
   }
 
   init() {
+    // Mobile filter drawer toggles
+    this.mobileFilterTrigger.addEventListener('click', () => {
+      this.sidebar.classList.add('show');
+    });
+
+    this.closeFiltersBtn.addEventListener('click', () => {
+      this.sidebar.classList.remove('show');
+    });
+
     // Collapsible side filters listener
     const sectionTriggers = document.querySelectorAll('.section-trigger');
     sectionTriggers.forEach(trigger => {
@@ -226,6 +240,7 @@ class CookingApp {
 
       // UI Content transitions
       this.loadingView.classList.add('hidden');
+      this.sidebar.classList.remove('show');
       this.tabManager.showTabs();
       this.tabManager.activateTab('meal-plan-tab');
 
@@ -245,6 +260,7 @@ class CookingApp {
       this.updateCartCount();
 
       this.loadingView.classList.add('hidden');
+      this.sidebar.classList.remove('show');
       this.tabManager.showTabs();
       this.tabManager.activateTab('meal-plan-tab');
     } finally {
