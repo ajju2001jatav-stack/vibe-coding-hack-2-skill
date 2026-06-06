@@ -3,72 +3,141 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="AI Cooking To-Do List Micro-App - Build with AI. Custom daily meal plans with portion cost calculations, cooking task timetables, grocery lists, and budget feasibility audits.">
-  <title>AI Cooking To-Do List Micro-App</title>
+  <meta name="description" content="SousChef AI - E-commerce style cooking planner inspired by Flipkart. Generate daily meal plans, cross-off grocery carts, and check budget limits.">
+  <title>SousChef AI | E-Commerce Cooking Planner</title>
   <link rel="stylesheet" href="styles/main.css">
 </head>
 <body>
-  <!-- Background Glow Accents -->
+  <!-- Background Glows (Active in Dark Theme) -->
   <div class="bg-glow-1"></div>
   <div class="bg-glow-2"></div>
 
-  <!-- Header -->
-  <header>
-    <div class="container header-inner">
-      <div class="brand">
-        <span class="material-symbols-outlined brand-icon">restaurant_menu</span>
-        <div class="brand-title">
-          <span>SousChef</span> <span class="accent">AI</span>
+  <!-- Header (Flipkart Style) -->
+  <header class="fk-header">
+    <div class="container fk-header-inner">
+      <!-- Left: Logo -->
+      <div class="fk-brand" id="logo-trigger">
+        <span class="fk-logo-text">SousChef</span>
+        <div class="fk-logo-sub">
+          <span class="explore">Explore</span> <span class="plus">Plus</span>
+          <span class="material-symbols-outlined plus-icon">add</span>
         </div>
       </div>
-      <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
-        <span class="material-symbols-outlined">light_mode</span>
-      </button>
+
+      <!-- Center: Search Bar -->
+      <div class="fk-search-bar">
+        <input type="text" id="header-search" placeholder="Search for recipes, ingredients or cuisines..." aria-label="Search">
+        <button class="fk-search-btn" aria-label="Search Button">
+          <span class="material-symbols-outlined">search</span>
+        </button>
+      </div>
+
+      <!-- Right: Cart & Actions -->
+      <div class="fk-header-actions">
+        <button id="theme-toggle" class="theme-toggle" aria-label="Toggle Theme">
+          <span class="material-symbols-outlined">light_mode</span>
+        </button>
+        <button class="fk-cart-btn" id="cart-header-btn">
+          <div class="cart-icon-wrapper">
+            <span class="material-symbols-outlined">shopping_cart</span>
+            <span class="cart-badge" id="cart-count">0</span>
+          </div>
+          <span>Cart</span>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main class="container">
-    <!-- Hero Section -->
-    <section class="hero">
-      <h1>AI Cooking <span class="gradient-text">Planner</span></h1>
-      <p>Generate personalized daily cooking schedules, grocery guides, ingredients substitutions, and budget feasibilities.</p>
-    </section>
+  <!-- Categories Horizontal Bar -->
+  <nav class="categories-bar">
+    <div class="container categories-inner">
+      <button class="cat-item active" data-category="all">
+        <span class="material-symbols-outlined icon">menu_book</span>
+        <span>All Recipes</span>
+      </button>
+      <button class="cat-item" data-category="Breakfast">
+        <span class="material-symbols-outlined icon">free_breakfast</span>
+        <span>Breakfast</span>
+      </button>
+      <button class="cat-item" data-category="Lunch">
+        <span class="material-symbols-outlined icon">lunch_dining</span>
+        <span>Lunch</span>
+      </button>
+      <button class="cat-item" data-category="Dinner">
+        <span class="material-symbols-outlined icon">dinner_dining</span>
+        <span>Dinner</span>
+      </button>
+      <button class="cat-item" data-category="Snack">
+        <span class="material-symbols-outlined icon">cookie</span>
+        <span>Snacks</span>
+      </button>
+    </div>
+  </nav>
 
-    <!-- Master App Layout -->
-    <section class="app-layout">
-      <!-- Sidebar Inputs Column -->
-      <aside class="sidebar-panel">
-        <h3 style="font-family: var(--font-title); margin-bottom: 1.25rem; font-weight: 700; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Planner Settings</h3>
-        <form id="planner-form">
-          <!-- 1. Number of People -->
-          <div class="form-group">
-            <label for="people-count">Serving Size (People)</label>
+  <main class="container app-layout">
+    <!-- Collapsible Filters Sidebar (Flipkart Style) -->
+    <aside class="fk-filters-sidebar">
+      <div class="filter-header">
+        <h3>Filters</h3>
+        <button type="button" id="clear-all-filters" class="clear-btn">CLEAR ALL</button>
+      </div>
+      
+      <form id="planner-form">
+        <!-- Section 1: Budget Cap -->
+        <div class="filter-section active">
+          <button type="button" class="section-trigger">
+            <span>PRICE / BUDGET ($)</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <input type="number" id="budget-input" min="5" max="200" value="30" required>
+            <small style="color: var(--text-secondary); margin-top: 0.25rem; display: block;">Maximum daily cost threshold</small>
+          </div>
+        </div>
+
+        <!-- Section 2: Serving size -->
+        <div class="filter-section active">
+          <button type="button" class="section-trigger">
+            <span>SERVINGS (PEOPLE)</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
             <input type="number" id="people-count" min="1" max="20" value="2" required>
           </div>
+        </div>
 
-          <!-- 2. Dietary Preferences -->
-          <div class="form-group">
-            <label>Dietary Preferences</label>
-            <div class="checkbox-grid">
-              <label class="checkbox-label">
+        <!-- Section 3: Dietary Preferences -->
+        <div class="filter-section active">
+          <button type="button" class="section-trigger">
+            <span>DIETARY PREFERENCES</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <div class="checkbox-list">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="diet" value="vegetarian"> Vegetarian
               </label>
-              <label class="checkbox-label">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="diet" value="vegan"> Vegan
               </label>
-              <label class="checkbox-label">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="diet" value="keto"> Keto
               </label>
-              <label class="checkbox-label">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="diet" value="high-protein"> High-Protein
               </label>
             </div>
           </div>
+        </div>
 
-          <!-- 3. Goal Selection -->
-          <div class="form-group">
-            <label for="nutrition-goal">Meal Goal</label>
-            <select id="nutrition-goal" required>
+        <!-- Section 4: Goals -->
+        <div class="filter-section">
+          <button type="button" class="section-trigger">
+            <span>HEALTH GOAL</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <select id="nutrition-goal">
               <option value="healthy eating" selected>Healthy Eating</option>
               <option value="weight loss">Weight Loss</option>
               <option value="muscle gain">Muscle Gain</option>
@@ -76,195 +145,232 @@
               <option value="budget-friendly">Budget-Friendly</option>
             </select>
           </div>
+        </div>
 
-          <!-- 4. Cooking Skill Level -->
-          <div class="form-group">
-            <label for="skill-level">Skill Level</label>
-            <select id="skill-level" required>
-              <option value="beginner" selected>Beginner (Simple & Fast)</option>
-              <option value="intermediate">Intermediate (Standard prep)</option>
-              <option value="advanced">Advanced (Gourmet styles)</option>
-            </select>
+        <!-- Section 5: Cooking Skill & Time -->
+        <div class="filter-section">
+          <button type="button" class="section-trigger">
+            <span>PREPARATION SETTINGS</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content" style="display: flex; flex-direction: column; gap: 1rem;">
+            <div>
+              <label for="skill-level" style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.25rem; display: block;">SKILL LEVEL</label>
+              <select id="skill-level">
+                <option value="beginner" selected>Beginner</option>
+                <option value="intermediate">Intermediate</option>
+                <option value="advanced">Advanced</option>
+              </select>
+            </div>
+            <div>
+              <label for="prep-time" style="font-size: 0.75rem; font-weight: 700; color: var(--text-secondary); margin-bottom: 0.25rem; display: block;">MAX COOK TIME</label>
+              <select id="prep-time">
+                <option value="15" selected>15 Mins</option>
+                <option value="30">30 Mins</option>
+                <option value="45">45 Mins</option>
+                <option value="60">60+ Mins</option>
+              </select>
+            </div>
           </div>
+        </div>
 
-          <!-- 5. Available Cooking Time per Meal -->
-          <div class="form-group">
-            <label for="prep-time">Cooking Time Limit</label>
-            <select id="prep-time" required>
-              <option value="15" selected>15 Mins Max</option>
-              <option value="30">30 Mins Max</option>
-              <option value="45">45 Mins Max</option>
-              <option value="60">60+ Mins (Flexible)</option>
-            </select>
-          </div>
-
-          <!-- 6. Daily Food Budget -->
-          <div class="form-group">
-            <label for="budget-input">Daily Budget ($)</label>
-            <input type="number" id="budget-input" min="5" max="200" value="25" required>
-          </div>
-
-          <!-- 7. Food Allergies or Restrictions -->
-          <div class="form-group">
-            <label for="allergies-input">Allergies / Exclude</label>
-            <input type="text" id="allergies-input" placeholder="e.g., Peanuts, Shellfish">
-          </div>
-
-          <!-- 8. Available Ingredients at Home -->
-          <div class="form-group">
-            <label for="home-ingredients">Ingredients at Home</label>
-            <input type="text" id="home-ingredients" placeholder="e.g., Eggs, Salt, Olive Oil">
-            <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 0.25rem;">Owned ingredients are free in shopping list calculations.</small>
-          </div>
-
-          <!-- 9. Preferred Cuisines -->
-          <div class="form-group">
-            <label for="cuisine-pref">Preferred Cuisines</label>
-            <input type="text" id="cuisine-pref" placeholder="e.g., Italian, Indian, Mexican">
-          </div>
-
-          <!-- 10. Kitchen Equipment Available -->
-          <div class="form-group">
-            <label>Equipment Available</label>
-            <div class="checkbox-grid">
-              <label class="checkbox-label">
+        <!-- Section 6: Kitchen Equipment -->
+        <div class="filter-section">
+          <button type="button" class="section-trigger">
+            <span>KITCHEN EQUIPMENT</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <div class="checkbox-list">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="equipment" value="stove" checked> Stove
               </label>
-              <label class="checkbox-label">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="equipment" value="oven" checked> Oven
               </label>
-              <label class="checkbox-label">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="equipment" value="microwave"> Microwave
               </label>
-              <label class="checkbox-label">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="equipment" value="air fryer"> Air Fryer
               </label>
-              <label class="checkbox-label">
+              <label class="fk-checkbox-label">
                 <input type="checkbox" name="equipment" value="blender"> Blender
               </label>
             </div>
           </div>
-
-          <!-- Gemini API Key -->
-          <div class="form-group">
-            <label for="api-key-input">Gemini API Key (Optional)</label>
-            <input type="password" id="api-key-input" placeholder="Enter key for live AI generation">
-            <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 0.25rem;">Leaves empty to match pre-seeded local recipes.</small>
-          </div>
-
-          <!-- Generate Action -->
-          <button type="submit" class="btn-primary" id="generate-btn">
-            <span class="material-symbols-outlined">auto_awesome</span>
-            <span>Generate Cooking Plan</span>
-          </button>
-        </form>
-      </aside>
-
-      <!-- Main Display Column -->
-      <div class="main-display">
-        <!-- Tabs bar -->
-        <div class="tabs-bar hidden" id="tabs-bar">
-          <button class="tab-btn active" data-target="meal-plan-tab">
-            <span class="material-symbols-outlined">restaurant</span>
-            <span>Meal Plan</span>
-          </button>
-          <button class="tab-btn" data-target="todo-tab">
-            <span class="material-symbols-outlined">format_list_bulleted</span>
-            <span>Cooking To-Do</span>
-          </button>
-          <button class="tab-btn" data-target="grocery-tab">
-            <span class="material-symbols-outlined">shopping_cart</span>
-            <span>Grocery & Budget</span>
-          </button>
-          <button class="tab-btn" data-target="subs-tab">
-            <span class="material-symbols-outlined">swap_horiz</span>
-            <span>Substitutions</span>
-          </button>
         </div>
 
-        <!-- Welcome View -->
-        <div class="glass-panel welcome-box" id="welcome-view">
-          <span class="material-symbols-outlined large-icon">restaurant</span>
-          <h2>Ready to Cook?</h2>
-          <p>Fill out your servings size, dietary choices, allergens, skills, and daily budget in the sidebar form, and click <strong>Generate Cooking Plan</strong> to create your micro-planner.</p>
-        </div>
-
-        <!-- Loading view -->
-        <div class="glass-panel loading-box hidden" id="loading-view">
-          <div class="spinner"></div>
-          <div class="loading-text" id="loading-text">Consulting SousChef AI...</div>
-        </div>
-
-        <!-- Tab Content 1: B/L/D Meal Plan -->
-        <div class="glass-panel tab-content hidden" id="meal-plan-tab">
-          <div class="meal-cards-container" id="meal-cards-container">
-            <!-- Dynamically populated -->
+        <!-- Section 7: Cuisine preference -->
+        <div class="filter-section">
+          <button type="button" class="section-trigger">
+            <span>PREFERRED CUISINES</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <input type="text" id="cuisine-pref" placeholder="e.g., Italian, Indian">
           </div>
         </div>
 
-        <!-- Tab Content 2: Cooking Checklist -->
-        <div class="glass-panel tab-content hidden" id="todo-tab">
-          <div class="todo-view">
-            <h3>Daily Cooking Checklist</h3>
-            <p class="section-subtitle" style="margin-bottom: 1.5rem;">Mark cooking and prep tasks off as you complete them throughout the day:</p>
-            <div class="todo-list" id="todo-list">
-              <!-- Dynamically populated -->
-            </div>
+        <!-- Section 8: Home Ingredients -->
+        <div class="filter-section">
+          <button type="button" class="section-trigger">
+            <span>INGREDIENTS AT HOME</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <input type="text" id="home-ingredients" placeholder="e.g., Salt, Oil, Eggs">
+            <small style="color: var(--text-muted); font-size: 0.75rem; display: block; margin-top: 0.25rem;">Removes these items from grocery costs.</small>
           </div>
         </div>
 
-        <!-- Tab Content 3: Grocery & Budget -->
-        <div class="glass-panel tab-content hidden" id="grocery-tab">
-          <div class="grocery-layout">
-            <!-- Left: List -->
-            <div class="grocery-list-view">
-              <h3 style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">Grocery List</h3>
-              <p class="section-subtitle" style="margin-bottom: 1.5rem;">Items to buy (items already checked are owned and have 0 shopping cost):</p>
-              <div id="grocery-categories-container">
-                <!-- Dynamically populated categories -->
-              </div>
-            </div>
-            
-            <!-- Right: Budget Assessment -->
-            <div class="budget-panel">
-              <h3 style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700;">Budget Feasibility</h3>
-              <div class="budget-scorecard">
-                <div style="display: flex; justify-content: space-around; margin-bottom: 1.25rem;">
-                  <div>
-                    <div class="budget-label" style="font-size: 0.75rem;">Total Groceries</div>
-                    <div class="budget-amount" id="budget-total-cost" style="font-size: 1.6rem;">$0.00</div>
-                  </div>
-                  <div style="border-left: 1px solid rgba(255, 255, 255, 0.1); padding-left: 1.25rem;">
-                    <div class="budget-label" style="font-size: 0.75rem;">Meal Cost (Daily)</div>
-                    <div class="budget-amount" id="budget-meal-cost" style="font-size: 1.6rem;">$0.00</div>
-                  </div>
-                </div>
-                <div class="budget-bar-bg">
-                  <div class="budget-bar-fill" id="budget-bar-fill"></div>
-                </div>
-                <div class="budget-status-text" id="budget-status-text">Checking feasibility...</div>
-              </div>
-
-              <div class="budget-tips-card">
-                <strong>Savings Advisory</strong>
-                <div id="budget-advice-text">No issues identified. Plan fits comfortably within your set budget threshold!</div>
-              </div>
-            </div>
+        <!-- Section 9: Allergies & Exclusions -->
+        <div class="filter-section">
+          <button type="button" class="section-trigger">
+            <span>ALLERGIES / EXCLUSIONS</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <input type="text" id="allergies-input" placeholder="e.g., Peanuts, Soy">
           </div>
         </div>
 
-        <!-- Tab Content 4: Substitutions -->
-        <div class="glass-panel tab-content hidden" id="subs-tab">
-          <h3 style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">Ingredient Substitutions</h3>
-          <p class="section-subtitle" style="margin-bottom: 2.2rem;">Alternatives for missing ingredients, allergens, budget saving, or dietary preferences:</p>
-          <div class="substitution-grid" id="substitution-grid">
-            <!-- Dynamically populated -->
+        <!-- Section 10: Gemini API -->
+        <div class="filter-section">
+          <button type="button" class="section-trigger">
+            <span>LIVE GEMINI AI GENERATOR</span>
+            <span class="material-symbols-outlined chevron">expand_more</span>
+          </button>
+          <div class="section-content">
+            <input type="password" id="api-key-input" placeholder="Paste Gemini API Key">
           </div>
         </div>
 
+        <button type="submit" class="apply-filters-btn" id="generate-btn">
+          <span class="material-symbols-outlined">auto_awesome</span>
+          <span>Apply and Generate</span>
+        </button>
+      </form>
+    </aside>
+
+    <!-- Main Results Column -->
+    <div class="fk-main-display">
+      <!-- Tabs bar -->
+      <div class="tabs-bar hidden" id="tabs-bar">
+        <button class="tab-btn active" data-target="meal-plan-tab">
+          <span class="material-symbols-outlined">restaurant</span>
+          <span>Recipe Store</span>
+        </button>
+        <button class="tab-btn" data-target="todo-tab">
+          <span class="material-symbols-outlined">format_list_bulleted</span>
+          <span>Cooking Schedule</span>
+        </button>
+        <button class="tab-btn" data-target="grocery-tab">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span>Checkout Cart</span>
+        </button>
+        <button class="tab-btn" data-target="subs-tab">
+          <span class="material-symbols-outlined">swap_horiz</span>
+          <span>Ingredient Swaps</span>
+        </button>
       </div>
-    </section>
+
+      <!-- Welcome View -->
+      <div class="glass-panel welcome-box" id="welcome-view">
+        <span class="material-symbols-outlined large-icon" style="color: var(--accent-secondary);">storefront</span>
+        <h2>Welcome to SousChef Recipe Store</h2>
+        <p>Your e-commerce assistant for budget-friendly meal preparation. Adjust filters on the left and click <strong>Apply and Generate</strong> to start shopping for meals!</p>
+      </div>
+
+      <!-- Loading View -->
+      <div class="glass-panel loading-box hidden" id="loading-view">
+        <div class="spinner"></div>
+        <div class="loading-text" id="loading-text">Calling SousChef AI...</div>
+      </div>
+
+      <!-- Tab Content 1: Flipkart-style Product Grid -->
+      <div class="tab-content hidden" id="meal-plan-tab">
+        <div class="products-grid" id="products-grid">
+          <!-- Dynamically populated cards -->
+        </div>
+      </div>
+
+      <!-- Tab Content 2: Cooking Schedule Checklist -->
+      <div class="glass-panel tab-content hidden" id="todo-tab">
+        <div class="todo-view">
+          <h3>Prep & Cooking Timeline</h3>
+          <p class="section-subtitle" style="margin-bottom: 1.5rem;">Time-stamped cooking tasks for the day:</p>
+          <div class="todo-list" id="todo-list">
+            <!-- Dynamically populated -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 3: Cart Checkout (Grocery & Budget) -->
+      <div class="tab-content hidden" id="grocery-tab">
+        <div class="grocery-layout">
+          <!-- Left: Shopping Cart items -->
+          <div class="glass-panel grocery-list-view">
+            <h3 style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem;">Shopping Cart (Ingredients)</h3>
+            <div id="grocery-categories-container">
+              <!-- Dynamically populated categories -->
+            </div>
+          </div>
+          
+          <!-- Right: Price Tally Summary -->
+          <div class="glass-panel budget-panel">
+            <h3 style="font-family: var(--font-title); font-size: 1.2rem; font-weight: 700; border-bottom: 1px solid var(--border-glass); padding-bottom: 0.5rem; color: var(--text-secondary);">PRICE DETAILS</h3>
+            <div class="fk-price-summary">
+              <div class="price-row">
+                <span>Total Grocery Items</span>
+                <span id="budget-total-cost">$0.00</span>
+              </div>
+              <div class="price-row">
+                <span>Daily Cook Portions</span>
+                <span id="budget-meal-cost">$0.00</span>
+              </div>
+              <div class="price-row discount-row">
+                <span>Budget Buffer</span>
+                <span id="budget-status-text">Checking...</span>
+              </div>
+              <div class="price-row total-row">
+                <span>Estimated Shopping Bill</span>
+                <span id="checkout-total-bill">$0.00</span>
+              </div>
+            </div>
+
+            <div class="budget-tips-card">
+              <strong style="color: var(--accent-warning); margin-bottom: 0.25rem;">SousChef checkout advise:</strong>
+              <div id="budget-advice-text">No issues identified.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab Content 4: Ingredient Swaps -->
+      <div class="glass-panel tab-content hidden" id="subs-tab">
+        <h3 style="font-family: var(--font-title); font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">Ingredient Substitutions</h3>
+        <p class="section-subtitle" style="margin-bottom: 2.2rem;">Alternatives for missing ingredients, allergens, budget saving, or dietary preferences:</p>
+        <div class="substitution-grid" id="substitution-grid">
+          <!-- Dynamically populated -->
+        </div>
+      </div>
+
+    </div>
   </main>
+
+  <!-- Recipe Details Dialog Modal -->
+  <dialog class="fk-recipe-modal" id="recipe-modal">
+    <div class="modal-content glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-recipe-name">Recipe Detail</h3>
+        <button class="close-modal-btn" id="close-modal-btn" aria-label="Close details button">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-recipe-body">
+        <!-- Dynamically populated details -->
+      </div>
+    </div>
+  </dialog>
 
   <!-- Scripts -->
   <script type="module" src="js/app.js"></script>
