@@ -1,0 +1,6 @@
+{
+  "name": "Daily Cooking Plan",
+  "description": "An AI-powered micro-application that generates specialized daily cooking plans, custom categorized grocery shopping lists, ingredient substitutions, and budget feasibility checks based on kitchen equipment, available ingredients, dietary needs, physical goals, and schedules.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
